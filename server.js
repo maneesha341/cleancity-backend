@@ -14,7 +14,11 @@ const server = http.createServer(app);
 // Socket.io setup
 const io = new Server(server, {
   cors: {
-    origin: 'http://localhost:3000',
+    origin: [
+      'http://localhost:3000',
+      'https://cleancity-frontend.vercel.app',
+      process.env.FRONTEND_URL
+    ].filter(Boolean),
     methods: ['GET', 'POST', 'PATCH', 'DELETE']
   }
 });
@@ -25,7 +29,8 @@ app.set('io', io);
 app.use(cors({
   origin: [
     'http://localhost:3000',
-    process.env.FRONTEND_URL || 'https://cleancity-frontend.vercel.app'
+    'https://cleancity-frontend.vercel.app',
+    process.env.FRONTEND_URL
   ].filter(Boolean),
   credentials: true
 }));
